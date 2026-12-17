@@ -1,0 +1,120 @@
+/* Pair of Postcards — warm postcard palette, system fonts only */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f6e7cf;--cream:#fbf3e4;--ink:#4a3423;--ink2:#7a5c3e;
+  --accent:#c96f2f;--gold:#e2a33c;--teal:#2f6f6a;--red:#b5402f;
+  --shadow:rgba(74,52,35,.28);
+}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 20% -10%,#fdf6ea 0%,transparent 60%),
+    radial-gradient(900px 500px at 110% 110%,#f3e0c2 0%,transparent 55%),
+    #efdec2;
+  color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;
+  overflow:hidden;
+}
+#app{width:100%;max-width:1320px;max-height:100%;
+  display:flex;flex-direction:column;gap:6px}
+
+/* ---------- HUD ---------- */
+#hud{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;
+  background:var(--cream);border:2px solid #d8c3a0;border-radius:10px;
+  padding:5px 12px;box-shadow:0 3px 10px var(--shadow);
+}
+#brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+#title{font-size:16px;font-weight:800;letter-spacing:.4px;color:var(--ink)}
+#title::after{content:" ✉";opacity:.7}
+#lvname{font-size:11px;font-style:italic;color:var(--ink2)}
+#stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;font-weight:600}
+#stats b{font-variant-numeric:tabular-nums;color:var(--accent);font-size:13.5px}
+#miss b{color:var(--red)}
+#score b{color:var(--gold);text-shadow:0 1px 0 #fff}
+#dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:-2px}
+#dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink2);background:transparent;transition:.25s}
+#dots i.on{background:var(--gold);border-color:var(--accent);box-shadow:0 0 4px var(--gold)}
+#btns{display:flex;gap:6px;align-items:center}
+#btns button,#levelsel{
+  font:inherit;font-size:12px;font-weight:700;color:var(--ink);
+  background:linear-gradient(#fff7e8,#f0dfba);border:1.5px solid #cfa96e;
+  border-radius:8px;padding:3px 9px;cursor:pointer;transition:.15s;
+}
+#btns button:hover,#levelsel:hover{background:linear-gradient(#fff,#f7e8c8);transform:translateY(-1px)}
+#btns button:active{transform:translateY(0)}
+#hintB b{color:var(--gold)}
+#levelsel{padding:3px 5px}
+
+/* ---------- Board: two postcards side by side ---------- */
+#board{display:flex;gap:10px;justify-content:center;align-items:flex-start;min-width:0}
+.pic{
+  background:var(--paper);border-radius:8px;padding:6px 6px 3px;
+  box-shadow:0 6px 18px var(--shadow),0 1px 0 #fff inset;
+  border:1px solid #e0cba6;position:relative;
+  flex:1 1 0;min-width:0;
+  transform:translateY(0);transition:transform .06s;
+}
+.pic.shake{animation:shk .34s}
+@keyframes shk{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-6px,0)}40%{transform:translate(5px,2px)}
+  60%{transform:translate(-4px,-1px)}80%{transform:translate(3px,1px)}
+}
+/* CSS-scaled canvases: internal resolution stays 615x532, display scales to fit */
+.pic canvas{display:block;width:100%;height:auto;border-radius:4px;background:#fff;
+  cursor:crosshair;border:1px solid #d8c3a0}
+.pic figcaption{
+  text-align:center;font-size:10px;letter-spacing:2px;
+  color:var(--ink2);text-transform:uppercase;padding-top:3px;
+}
+.pic figcaption::before,.pic figcaption::after{content:" ✦ ";font-size:8px;vertical-align:1px}
+.pic.hit{box-shadow:0 6px 18px var(--shadow),0 0 0 3px var(--gold)}
+
+/* ---------- Help line ---------- */
+#help{
+  text-align:center;font-size:11px;color:var(--ink2);
+  background:var(--cream);border-radius:8px;padding:3px 8px;
+  border:1px dashed #cfa96e;
+}
+#help b{color:var(--ink)}
+
+/* ---------- Overlay panel ---------- */
+#overlay{
+  position:fixed;inset:0;background:rgba(64,44,24,.42);
+  display:flex;align-items:center;justify-content:center;z-index:10;
+}
+#overlay[hidden]{display:none}
+.card{
+  background:var(--cream);border:2px solid #cfa96e;border-radius:18px;
+  padding:22px 30px;text-align:center;min-width:320px;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+  animation:pop .25s ease-out;
+}
+@keyframes pop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.card h1{font-size:24px;color:var(--accent);margin-bottom:6px}
+#ovStars{font-size:27px;letter-spacing:6px;filter:drop-shadow(0 2px 2px var(--shadow));margin-bottom:6px}
+#ovStars .dim{opacity:.22;filter:grayscale(1)}
+#ovBody{font-size:14px;line-height:1.5;color:var(--ink2);margin-bottom:14px}
+#ovBody b{color:var(--ink)}
+#ovBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ovBtns button{
+  font:inherit;font-size:14px;font-weight:800;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,var(--gold),var(--accent));
+  border:1px solid #a3551e;border-radius:12px;padding:8px 18px;
+  box-shadow:0 3px 8px var(--shadow);transition:.15s;
+}
+#ovBtns button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#ovBtns button.sec{background:linear-gradient(180deg,#efe3cf,#d9c3a0);color:var(--ink);border-color:#b39464}
+
+/* narrow screens: stack postcards */
+@media (max-width:700px){
+  body{overflow:auto}
+  #brand{width:100%}
+  #board{flex-direction:column;align-items:center}
+  .pic{flex:0 1 auto}
+  .pic canvas{width:100%;height:auto}
+}
+@media print{#hud,#help,#overlay{display:none}}

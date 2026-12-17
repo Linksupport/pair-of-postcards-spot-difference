@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pair of Postcards — Spot the Difference</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header id="hud">
+  <div id="brand"><span id="title">Pair of Postcards</span><span id="lvname">Alpine Village</span></div>
+  <div id="stats">
+    <span id="found" title="found">🎯 <b id="foundN">0</b>/<b>7</b>
+      <span id="dots"></span></span>
+    <span id="time" title="time">⏱ <b id="timeN">0:00</b></span>
+    <span id="miss" title="mistakes">✗ <b id="missN">0</b></span>
+    <span id="score" title="score">★ <b id="scoreN">0</b></span>
+  </div>
+  <div id="btns">
+    <select id="levelsel" aria-label="level"><option value="0">1 · Alpine</option><option value="1">2 · Oasis</option><option value="2">3 · Reef</option></select>
+    <button id="hintB" title="hint (H)">💡 Hint <b id="hintN">3</b></button>
+    <button id="muteB" title="mute (M)">🔊</button>
+    <button id="restartB" title="restart level (R)">↻</button>
+  </div>
+</header>
+<main id="board">
+  <figure class="pic"><canvas id="cA" width="615" height="532"></canvas><figcaption>Postcard A</figcaption></figure>
+  <figure class="pic"><canvas id="cB" width="615" height="532"></canvas><figcaption>Postcard B</figcaption></figure>
+</main>
+<footer id="help">Click a difference on either picture · H hint · R restart · 1–3 level · M mute</footer>
+<div id="overlay" hidden>
+  <div id="panel" class="card">
+    <h1 id="ovTitle"></h1>
+    <p id="ovStars"></p>
+    <p id="ovBody"></p>
+    <div id="ovBtns"></div>
+  </div>
+</div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
